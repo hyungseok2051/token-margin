@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Per seat, per call or credits: pricing an API — TokenMargin</title>
+  <meta name="description" content="The same $0.0064 request priced three ways, with contribution margins for average and heavy users, and the packaging mistakes that break AI products.">
+  <link rel="canonical" href="https://hyungseok2051.github.io/token-margin/guides/api-pricing-models-compared.html">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0c0f17" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="TokenMargin">
+  <meta property="og:title" content="Per seat, per call or credits: pricing an API — TokenMargin">
+  <meta property="og:description" content="The same $0.0064 request priced three ways, with contribution margins for average and heavy users, and the packaging mistakes that break AI products.">
+  <meta property="og:url" content="https://hyungseok2051.github.io/token-margin/guides/api-pricing-models-compared.html">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Per seat, per call or credits: pricing an API — TokenMargin">
+  <meta name="twitter:description" content="The same $0.0064 request priced three ways, with contribution margins for average and heavy users, and the packaging mistakes that break AI products.">
+  <link rel="icon" href="/token-margin/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/token-margin/assets/css/site.css">
+  <script src="/token-margin/assets/js/theme.js"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Per seat, per call or credits: how to package an API",
+  "description": "The same $0.0064 request priced three ways, with contribution margins for average and heavy users, and the packaging mistakes that break AI products.",
+  "datePublished": "2026-12-08",
+  "dateModified": "2026-12-08",
+  "inLanguage": "en",
+  "wordCount": 980,
+  "author": {
+    "@type": "Organization",
+    "name": "TokenMargin",
+    "url": "https://hyungseok2051.github.io/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TokenMargin",
+    "url": "https://hyungseok2051.github.io/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://hyungseok2051.github.io/assets/favicon.svg"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://hyungseok2051.github.io/token-margin/guides/api-pricing-models-compared.html"
+  }
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://hyungseok2051.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://hyungseok2051.github.io/guides/index.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Per seat, per call or credits: how to package an API",
+      "item": "https://hyungseok2051.github.io/guides/api-pricing-models-compared.html"
+    }
+  ]
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which pricing model is best for an API product?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Usage-based, almost always, because the buyer is a developer who can measure their own usage and expects cost to scale with it. A small free allowance plus per-call pricing is the standard shape; the differentiation is in how clearly you show the price before the call."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are credits just usage pricing with extra steps?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Economically, yes. Behaviourally, no: prepaid credits feel like a purchase rather than a meter, reduce bill anxiety, and let you offer bundles and top-ups. They cost more to build and require clear expiry and refund rules."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I set the per-call price?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Start from cost per call, add the payment fee and a target margin, then check it against what the market charges for the same job. If the result is far below the market, you are leaving money on the table; far above, you need a reason the buyer can see."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should the base plan include a usage allowance?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, if you want predictable revenue. Size the allowance at roughly the median customer's usage so most bills are flat, and let the tail pay for itself through overage."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body data-page="guides">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/token-margin/">
+        <span class="brand-mark" aria-hidden="true">%</span>
+        <span>TokenMargin</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/token-margin/tools/llm-cost-calculator.html">LLM cost calculator</a>
+        <a href="/token-margin/tools/saas-margin-calculator.html">Margin calculator</a>
+        <a href="/token-margin/guides/index.html" aria-current="page">Guides</a>
+        <a href="/token-margin/methodology.html">Methodology</a>
+        <a href="/token-margin/about.html">About</a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch colour theme" title="Switch colour theme">
+          <span class="icon-sun" aria-hidden="true">☀</span><span class="icon-moon" aria-hidden="true">☾</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  <nav class="breadcrumbs wrap" aria-label="Breadcrumb"><ol><li><a href="/token-margin/">Home</a></li><li><a href="/token-margin/guides/index.html">Guides</a></li><li aria-current="page">Per seat, per call or credits: how to package an API</li></ol></nav><main id="main">
+<div class="wrap"><header class="page-header"><p class="eyebrow">Unit economics</p><h1>Per seat, per call or credits: how to package an API</h1><p class="lead">The same $0.0064 request priced three ways, with contribution margins for average and heavy users, and the packaging mistakes that break AI products.</p><p class="meta-line"><span>Updated 8 December 2026</span><span>5 min read</span><span>Rates checked against vendor pages</span></p></header><div class="article-layout"><article class="prose"><p>Two products can have identical inference costs and completely different margins, because margin is decided by packaging as much as by price. A per-seat plan charges the same whether a customer makes ten requests or ten thousand; a per-call plan charges for what is used. Neither is inherently better, but one of them will fit your usage distribution and the other will quietly lose money on your best customers.</p>
+
+<h2 id="four-models">Four ways to charge for an AI product</h2>
+<div class="table-wrap">
+  <table>
+    <caption>Packaging models compared</caption>
+    <thead>
+      <tr><th scope="col">Model</th><th scope="col">Revenue predictability</th><th scope="col">Cost alignment</th><th scope="col">Where it works</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Per seat</th><td>High</td><td>Poor when usage varies</td><td>Tools where each user gets similar value: editing, analysis, internal assistants</td></tr>
+      <tr><th scope="row">Per call / usage</th><td>Low</td><td>Excellent</td><td>APIs, agents, anything developers integrate</td></tr>
+      <tr><th scope="row">Credits</th><td>Medium</td><td>Good</td><td>Consumer tools where "requests" need a friendly unit</td></tr>
+      <tr><th scope="row">Flat unlimited</th><td>High</td><td>Dangerous</td><td>Only with hard fair-use limits or a cheap enough model</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>Most successful AI products end up hybrid: a base subscription that covers a predictable amount of usage, plus overage or credits on top. The base makes revenue forecastable and pays for fixed costs; the overage keeps the heaviest users from destroying margin.</p>
+
+<h2 id="same-cost">The same inference, three price tags</h2>
+<p>Take a request that costs $0.0064 in inference — Claude Sonnet 5.5 at 1,200 input and 400 output tokens — and a customer who makes 1,500 requests a month. Payment fees are 5% + $0.50.</p>
+
+<h3>Per seat at $29</h3>
+<p>Net revenue after the fee is $27.05. Inference is 1,500 × $0.0064 = $9.60, leaving $17.45 of contribution — a healthy 65% of net revenue. Now take the customer at the 95th percentile who makes 7,500 requests: inference is $48.00, and contribution is <strong>−$20.95</strong>. Five heavy accounts can erase the profit of fifty normal ones, and a per-seat plan gives you no lever to stop it except a fair-use policy nobody reads.</p>
+
+<h3>Per call at $0.02</h3>
+<p>The same 1,500 requests produce $30.00 of revenue, a $2.00 fee and $9.60 of inference: $18.40 of contribution. The heavy customer pays $150.00, and after the fee and $48.00 of inference the contribution is $94.00. Revenue moves with cost, so margin stays roughly constant. The cost is predictability and conversion: buyers must estimate their own usage, and some will not.</p>
+
+<h3>Credits: $19 for 1,000 calls, then $0.02</h3>
+<p>The 1,500-request customer pays $19 plus $10 of overage: $29, almost exactly the per-seat price, but the heavy customer now pays $19 + $130 = $149. Credits keep a familiar, prepaid mental model — "1,000 requests for $19" — while preserving the cost alignment of usage pricing. The trade is complexity: top-ups, expiry, refunds on unused credits and a billing system that can meter them.</p>
+
+<h2 id="choosing">Choosing a unit</h2>
+<p>Pick the unit your customer already uses to think about the job: a document, a report, a conversation, a thousand API calls. Then check two numbers before committing.</p>
+<ol>
+  <li><strong>The p95 usage multiple.</strong> If the heaviest 5% of customers use more than three times the median, per-seat pricing is a subsidy you cannot afford. The <a href="/token-margin/guides/free-tier-unit-economics.html">free-tier guide</a> shows the same skew on the free side.</li>
+  <li><strong>The contribution at the low end.</strong> A $9 plan with $4 of inference and a 10% effective payment fee has almost nothing left. Usage pricing fixes the heavy user but not an under-priced entry plan.</li>
+</ol>
+<p>Run both through the <a href="/token-margin/tools/saas-margin-calculator.html">margin calculator</a> with your own percentiles, and check the break-even subscriber count under each model. A usage-based product often needs fewer subscribers to break even but more explanation to sell.</p>
+
+<h2 id="mistakes">Three packaging mistakes</h2>
+<p><strong>Selling unlimited on a metered cost.</strong> Unlimited works when the underlying cost is near zero, or when a fair-use limit is enforced server-side. With a paid model behind every request, "unlimited" is a promise to lose money on your best customers.</p>
+<p><strong>Charging per token.</strong> Tokens are your unit, not the customer's. Nobody knows how many tokens a report takes, and a price that changes with prompt length feels arbitrary. Convert tokens into a human unit — documents, runs, credits — and keep the token math inside.</p>
+<p><strong>Adding overage without a warning.</strong> Usage pricing is fair, but surprise bills create disputes and churn. Show the running total, warn at 80% of the allowance, and cap the month if the customer asks.</p>
+
+<h2 id="migrating">Migrating without losing customers</h2>
+<p>If a per-seat plan is already losing money on heavy users, do not switch the model overnight. Grandfather existing customers for three to six months, introduce the new unit for new signups, and use the old plan's fair-use clause only for the accounts that are clearly abusive. The <a href="/token-margin/guides/break-even-subscribers.html">break-even guide</a> gives the numbers to show a customer why a limit exists, and the <a href="/token-margin/guides/saas-gross-margin-benchmarks.html">margin benchmarks</a> say what the target should be.</p>
+
+<div class="faq">
+  <h2 id="faq">Frequently asked questions</h2>
+  <details>
+    <summary>Which pricing model is best for an API product?</summary>
+    <p>Usage-based, almost always, because the buyer is a developer who can measure their own usage and expects cost to scale with it. A small free allowance plus per-call pricing is the standard shape; the differentiation is in how clearly you show the price before the call.</p>
+  </details>
+  <details>
+    <summary>Are credits just usage pricing with extra steps?</summary>
+    <p>Economically, yes. Behaviourally, no: prepaid credits feel like a purchase rather than a meter, reduce bill anxiety, and let you offer bundles and top-ups. They cost more to build and require clear expiry and refund rules.</p>
+  </details>
+  <details>
+    <summary>How do I set the per-call price?</summary>
+    <p>Start from cost per call, add the payment fee and a target margin, then check it against what the market charges for the same job. If the result is far below the market, you are leaving money on the table; far above, you need a reason the buyer can see.</p>
+  </details>
+  <details>
+    <summary>Should the base plan include a usage allowance?</summary>
+    <p>Yes, if you want predictable revenue. Size the allowance at roughly the median customer's usage so most bills are flat, and let the tail pay for itself through overage.</p>
+  </details>
+</div>
+<!-- AdSense: in-article ad unit goes here after approval (see DEPLOY_WEBTOOL_KO.md) --></article><aside class="article-aside">
+        <nav class="toc" aria-label="On this page">
+          <h2>On this page</h2>
+          <ol><li><a href="#four-models">Four ways to charge for an AI product</a></li><li><a href="#same-cost">The same inference, three price tags</a></li><li><a href="#choosing">Choosing a unit</a></li><li><a href="#mistakes">Three packaging mistakes</a></li><li><a href="#migrating">Migrating without losing customers</a></li><li><a href="#faq">Frequently asked questions</a></li></ol>
+        </nav>
+        <div class="aside-card">
+          <h2>Run your own numbers</h2>
+          <p>Put your token counts into the calculator and see the monthly bill before you commit to a model.</p>
+          <a class="btn btn-small" href="/token-margin/tools/llm-cost-calculator.html">Open the calculator</a>
+        </div>
+      </aside></div></div>
+</main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="/token-margin/"><span class="brand-mark" aria-hidden="true">%</span><span>TokenMargin</span></a>
+          <p>Free calculators that turn vendor price lists into decisions: what a feature costs, what a customer is worth, and when a product breaks even.</p>
+        </div>
+        <div class="footer-col">
+          <h2>Calculators</h2>
+          <ul>
+            <li><a href="/token-margin/tools/llm-cost-calculator.html">LLM API cost calculator</a></li>
+            <li><a href="/token-margin/tools/saas-margin-calculator.html">SaaS margin calculator</a></li>
+            <li><a href="/token-margin/guides/index.html">All guides</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Guides</h2>
+          <ul>
+            <li><a href="/token-margin/guides/llm-api-pricing-compared-2026.html">OpenAI vs Claude vs Gemini API pricing in 2026</a></li>
+            <li><a href="/token-margin/guides/how-to-calculate-llm-api-cost.html">How to calculate LLM API cost per user</a></li>
+            <li><a href="/token-margin/guides/cut-llm-api-costs.html">Nine ways to cut LLM API costs without hurting quality</a></li>
+            <li><a href="/token-margin/guides/reconcile-llm-invoice.html">Why your LLM invoice is higher than your estimate</a></li>
+            <li><a href="/token-margin/guides/saas-gross-margin-benchmarks.html">SaaS gross margin benchmarks for AI products</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Site</h2>
+          <ul>
+            <li><a href="/token-margin/about.html">About</a></li>
+            <li><a href="/token-margin/methodology.html">Methodology</a></li>
+            <li><a href="/token-margin/contact.html">Contact</a></li>
+            <li><a href="/token-margin/privacy.html">Privacy</a></li>
+            <li><a href="/token-margin/terms.html">Terms</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 TokenMargin. Estimates only — verify rates before you commit.</span>
+        <span>Pricing checked 8 December 2026 · Not affiliated with OpenAI, Anthropic, Google, Polar, Stripe, RapidAPI or Apify.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/token-margin/assets/js/ui.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenAI vs Claude vs Gemini API pricing in 2026 — TokenMargin</title>
+  <meta name="description" content="A like-for-like comparison of OpenAI, Anthropic and Google token prices, including cached input and batch tiers, with worked monthly costs at real workloads.">
+  <link rel="canonical" href="https://hyungseok2051.github.io/token-margin/guides/llm-api-pricing-compared-2026.html">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0c0f17" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="TokenMargin">
+  <meta property="og:title" content="OpenAI vs Claude vs Gemini API pricing in 2026 — TokenMargin">
+  <meta property="og:description" content="A like-for-like comparison of OpenAI, Anthropic and Google token prices, including cached input and batch tiers, with worked monthly costs at real workloads.">
+  <meta property="og:url" content="https://hyungseok2051.github.io/token-margin/guides/llm-api-pricing-compared-2026.html">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="OpenAI vs Claude vs Gemini API pricing in 2026 — TokenMargin">
+  <meta name="twitter:description" content="A like-for-like comparison of OpenAI, Anthropic and Google token prices, including cached input and batch tiers, with worked monthly costs at real workloads.">
+  <link rel="icon" href="/token-margin/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/token-margin/assets/css/site.css">
+  <script src="/token-margin/assets/js/theme.js"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "OpenAI vs Claude vs Gemini API pricing in 2026",
+  "description": "A like-for-like comparison of OpenAI, Anthropic and Google token prices, including cached input and batch tiers, with worked monthly costs at real workloads.",
+  "datePublished": "2026-12-08",
+  "dateModified": "2026-12-08",
+  "inLanguage": "en",
+  "wordCount": 1317,
+  "author": {
+    "@type": "Organization",
+    "name": "TokenMargin",
+    "url": "https://hyungseok2051.github.io/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TokenMargin",
+    "url": "https://hyungseok2051.github.io/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://hyungseok2051.github.io/assets/favicon.svg"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://hyungseok2051.github.io/token-margin/guides/llm-api-pricing-compared-2026.html"
+  }
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://hyungseok2051.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://hyungseok2051.github.io/guides/index.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "OpenAI vs Claude vs Gemini API pricing in 2026",
+      "item": "https://hyungseok2051.github.io/guides/llm-api-pricing-compared-2026.html"
+    }
+  ]
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is Gemini actually cheaper than OpenAI and Claude?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not across the board. At the frontier tier Gemini 4 Carbon matches Claude Opus 5.5 at $4 / $20 and is half the price of GPT-6.2 Astra. At the budget tier Gemini 3.8 Flash ($0.75 / $3.75) is several times more expensive than GPT-6 Luna or Claude Haiku 5.5 ($0.10 / $0.50). Gemini's advantage is the free tier and a cheap Flash-Lite option, not a universal discount."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I always use the cheapest model?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only if it passes your evaluation. The cheapest models are weaker at long multi-step tasks, tool calling and nuanced instruction following. A common pattern is to route easy requests to a budget model and escalate hard ones to a balanced or frontier model, which typically cuts spend by 40–70% with little quality loss."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do cached tokens count toward my rate limits?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cache reads are still input tokens for rate-limiting purposes even though they are cheaper. A prompt that is 90% cached is still a large prompt, so caching lowers the bill without necessarily raising your throughput ceiling."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How often do these prices change?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "More often than the guides that quote them. Vendors have introduced new tiers, promotional rates and tokenizer changes within a single quarter. Every page here carries the date its rates were checked; if that date is more than a few months old, confirm on the vendor's pricing page before you commit."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body data-page="guides">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/token-margin/">
+        <span class="brand-mark" aria-hidden="true">%</span>
+        <span>TokenMargin</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/token-margin/tools/llm-cost-calculator.html">LLM cost calculator</a>
+        <a href="/token-margin/tools/saas-margin-calculator.html">Margin calculator</a>
+        <a href="/token-margin/guides/index.html" aria-current="page">Guides</a>
+        <a href="/token-margin/methodology.html">Methodology</a>
+        <a href="/token-margin/about.html">About</a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch colour theme" title="Switch colour theme">
+          <span class="icon-sun" aria-hidden="true">☀</span><span class="icon-moon" aria-hidden="true">☾</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  <nav class="breadcrumbs wrap" aria-label="Breadcrumb"><ol><li><a href="/token-margin/">Home</a></li><li><a href="/token-margin/guides/index.html">Guides</a></li><li aria-current="page">OpenAI vs Claude vs Gemini API pricing in 2026</li></ol></nav><main id="main">
+<div class="wrap"><header class="page-header"><p class="eyebrow">LLM pricing</p><h1>OpenAI vs Claude vs Gemini API pricing in 2026</h1><p class="lead">A like-for-like comparison of OpenAI, Anthropic and Google token prices, including cached input and batch tiers, with worked monthly costs at real workloads.</p><p class="meta-line"><span>Updated 8 December 2026</span><span>6 min read</span><span>Rates checked against vendor pages</span></p></header><div class="article-layout"><article class="prose"><p>Every few months the three big model vendors publish a new price list, and every comparison article on the internet becomes wrong in the same week. The numbers below were read from OpenAI, Anthropic and Google on 8 December 2026 and are the standard, short-context rates in US dollars per million tokens. They are the right starting point, but a headline rate is a poor way to choose a model: what you actually pay depends on how much the model writes, whether your prompt repeats, and which tokenizer counts your text.</p>
+
+<h2 id="current-rates">The current rates, by tier</h2>
+<p>Prices cluster into three bands. Budget models cost cents per million tokens and are good at classification, extraction and short chat. Balanced models cost a few dollars and handle most product workloads. Frontier models cost four to eight dollars for input and twenty to forty for output, and are worth it only where reasoning quality changes the outcome.</p>
+
+<div class="table-wrap">
+  <table>
+    <caption>Standard list prices per million tokens, 8 December 2026</caption>
+    <thead>
+      <tr><th scope="col">Model</th><th scope="col">Tier</th><th scope="col" class="num">Input</th><th scope="col" class="num">Output</th><th scope="col" class="num">Cached input</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">GPT-6.2 Astra</th><td>Frontier</td><td class="num">$8.00</td><td class="num">$40.00</td><td class="num">$0.40</td></tr>
+      <tr><th scope="row">GPT-6.1 Terra</th><td>Balanced</td><td class="num">$1.00</td><td class="num">$5.00</td><td class="num">$0.05</td></tr>
+      <tr><th scope="row">GPT-6 Luna</th><td>Budget</td><td class="num">$0.10</td><td class="num">$0.50</td><td class="num">$0.01</td></tr>
+      <tr><th scope="row">Claude Opus 5.5</th><td>Frontier</td><td class="num">$4.00</td><td class="num">$20.00</td><td class="num">$0.20</td></tr>
+      <tr><th scope="row">Claude Sonnet 5.5</th><td>Balanced</td><td class="num">$2.00</td><td class="num">$10.00</td><td class="num">$0.10</td></tr>
+      <tr><th scope="row">Claude Haiku 5.5</th><td>Budget</td><td class="num">$0.10</td><td class="num">$0.50</td><td class="num">$0.01</td></tr>
+      <tr><th scope="row">Gemini 4 Carbon</th><td>Frontier</td><td class="num">$4.00</td><td class="num">$20.00</td><td class="num">$0.20</td></tr>
+      <tr><th scope="row">Gemini 4 Hydrogen</th><td>Balanced</td><td class="num">$1.50</td><td class="num">$7.50</td><td class="num">$0.075</td></tr>
+      <tr><th scope="row">Gemini 3.8 Flash</th><td>Budget</td><td class="num">$0.75</td><td class="num">$3.75</td><td class="num">$0.075</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="small muted">Gemini 3.8 Flash is at an introductory rate through 31 December 2026; from 1 January 2027 it becomes $1.50 / $7.50. Claude Haiku 5.5 charges $0.50 / $2.50 once a prompt exceeds 100,000 tokens.</p>
+
+<h2 id="same-workload">The same workload, priced nine ways</h2>
+<p>Take a support assistant handling 2,000 requests a day, with 1,200 input tokens and 400 output tokens per request. Over a 30-day month that is 72 million input tokens and 24 million output tokens — a workload small enough to run on a side project and large enough that the model choice decides whether the bill is $19 or $1,536.</p>
+<div class="table-wrap">
+  <table>
+    <caption>Monthly cost for 2,000 requests/day at 1,200 in / 400 out</caption>
+    <thead><tr><th scope="col">Model</th><th scope="col" class="num">Monthly</th><th scope="col" class="num">Per request</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">GPT-6 Luna</th><td class="num">$19.20</td><td class="num">$0.00032</td></tr>
+      <tr><th scope="row">Claude Haiku 5.5</th><td class="num">$19.20</td><td class="num">$0.00032</td></tr>
+      <tr><th scope="row">Gemini 3.8 Flash</th><td class="num">$144.00</td><td class="num">$0.0024</td></tr>
+      <tr><th scope="row">GPT-6.1 Terra</th><td class="num">$192.00</td><td class="num">$0.0032</td></tr>
+      <tr><th scope="row">Gemini 4 Hydrogen</th><td class="num">$288.00</td><td class="num">$0.0048</td></tr>
+      <tr><th scope="row">Claude Sonnet 5.5</th><td class="num">$384.00</td><td class="num">$0.0064</td></tr>
+      <tr><th scope="row">Gemini 4 Neon</th><td class="num">$576.00</td><td class="num">$0.0096</td></tr>
+      <tr><th scope="row">Claude Opus 5.5</th><td class="num">$768.00</td><td class="num">$0.0128</td></tr>
+      <tr><th scope="row">Gemini 4 Carbon</th><td class="num">$768.00</td><td class="num">$0.0128</td></tr>
+      <tr><th scope="row">GPT-6.2 Astra</th><td class="num">$1,536.00</td><td class="num">$0.0256</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>The spread is 80×, which is why "which vendor is cheapest" is the wrong question. At the same tier the vendors are close: the two budget leaders tie at $19.20, Sonnet 5.5 sits between Terra and Hydrogen, and Opus 5.5 ties with Gemini 4 Carbon. The interesting differences are not in the headline rate but in the four modifiers below.</p>
+
+<h2 id="modifiers">Four things that move the bill more than the rate</h2>
+<h3>1. Output share</h3>
+<p>Output costs four to ten times more than input at every vendor. A model that writes 400 tokens in reply to 1,200 tokens of context spends two thirds of its budget on output. Halving the answer length does more for the bill than switching vendors, and it is the change users notice least if the answer was padded anyway.</p>
+
+<h3>2. Cached input</h3>
+<p>All three vendors now discount repeated prompt prefixes heavily: cached input is billed at roughly 5–10% of the normal input rate at current list prices (Anthropic's Fable 5.2 goes as low as 2.5%). On the same workload, marking 70% of input as cached takes Claude Sonnet 5.5 from $384 to about $288 a month, and takes a long-document RAG prompt from expensive to unremarkable. The catch is that caching rewards a stable prefix — a fixed system prompt, a shared document set — and does little for one-off requests.</p>
+
+<h3>3. Batch processing</h3>
+<p>OpenAI, Anthropic and Google all discount asynchronous batch jobs by 50%. For anything that does not need an answer in seconds — nightly classification, backfills, report generation — this is the single easiest halving available. The trade is latency: results arrive within hours rather than instantly.</p>
+
+<h3>4. Tokenizers and thinking tokens</h3>
+<p>Claude 4.7 and later models use a newer tokenizer that produces roughly 30% more tokens for the same text than Claude Sonnet 4.6 and earlier. Comparing an older Claude model to a newer one by price per token therefore understates the newer model's cost for identical prompts. Google and OpenAI have their own tokenizer differences, and reasoning models bill thinking tokens as output — Gemini 4 Carbon's published output price explicitly includes them. When a comparison matters, count tokens with the tokenizer of the model you intend to deploy.</p>
+
+<h2 id="choosing">Choosing by workload, not by vendor</h2>
+<p>For classification, extraction and routing, the budget tier is almost always correct: GPT-6 Luna or Claude Haiku 5.5 at $0.10 / $0.50, with Gemini 3.5 Flash-Lite as a slightly pricier alternative that has a free tier for prototyping. For customer-facing chat with a fixed system prompt, a balanced model with caching enabled — Terra, Sonnet 5.5, Hydrogen — lands between $150 and $400 a month at this volume, which most $29-a-month products can absorb. Frontier models make sense for code agents, multi-step reasoning and anything where a wrong answer costs more than the tokens; at this volume they cost $768 to $1,536 a month, which needs a product priced accordingly.</p>
+<p>The practical workflow is to run the same fifty real requests through two models, score both, and only then compare bills. A model that is 20× cheaper and 5% worse on your task is a bargain; one that is 20× cheaper and quietly wrong on the edge cases is the most expensive line item you will ever ship.</p>
+
+<div class="faq">
+  <h2 id="faq">Frequently asked questions</h2>
+  <details>
+    <summary>Is Gemini actually cheaper than OpenAI and Claude?</summary>
+    <p>Not across the board. At the frontier tier Gemini 4 Carbon matches Claude Opus 5.5 at $4 / $20 and is half the price of GPT-6.2 Astra. At the budget tier Gemini 3.8 Flash ($0.75 / $3.75) is several times more expensive than GPT-6 Luna or Claude Haiku 5.5 ($0.10 / $0.50). Gemini's advantage is the free tier and a cheap Flash-Lite option, not a universal discount.</p>
+  </details>
+  <details>
+    <summary>Should I always use the cheapest model?</summary>
+    <p>Only if it passes your evaluation. The cheapest models are weaker at long multi-step tasks, tool calling and nuanced instruction following. A common pattern is to route easy requests to a budget model and escalate hard ones to a balanced or frontier model, which typically cuts spend by 40–70% with little quality loss.</p>
+  </details>
+  <details>
+    <summary>Do cached tokens count toward my rate limits?</summary>
+    <p>Cache reads are still input tokens for rate-limiting purposes even though they are cheaper. A prompt that is 90% cached is still a large prompt, so caching lowers the bill without necessarily raising your throughput ceiling.</p>
+  </details>
+  <details>
+    <summary>How often do these prices change?</summary>
+    <p>More often than the guides that quote them. Vendors have introduced new tiers, promotional rates and tokenizer changes within a single quarter. Every page here carries the date its rates were checked; if that date is more than a few months old, confirm on the vendor's pricing page before you commit.</p>
+  </details>
+</div>
+
+<p>Put your own token counts into the <a href="/token-margin/tools/llm-cost-calculator.html">LLM cost calculator</a> to see this table with your workload, then read <a href="/token-margin/guides/how-to-calculate-llm-api-cost.html">how to calculate cost per user</a> before turning a monthly bill into a price. If the bill is already too high, <a href="/token-margin/guides/cut-llm-api-costs.html">nine ways to cut LLM API costs</a> covers the structural fixes, and the <a href="/token-margin/methodology.html">methodology page</a> lists every rate and source behind this comparison.</p>
+<!-- AdSense: in-article ad unit goes here after approval (see DEPLOY_WEBTOOL_KO.md) --></article><aside class="article-aside">
+        <nav class="toc" aria-label="On this page">
+          <h2>On this page</h2>
+          <ol><li><a href="#current-rates">The current rates, by tier</a></li><li><a href="#same-workload">The same workload, priced nine ways</a></li><li><a href="#modifiers">Four things that move the bill more than the rate</a></li><li><a href="#choosing">Choosing by workload, not by vendor</a></li><li><a href="#faq">Frequently asked questions</a></li></ol>
+        </nav>
+        <div class="aside-card">
+          <h2>Run your own numbers</h2>
+          <p>Put your token counts into the calculator and see the monthly bill before you commit to a model.</p>
+          <a class="btn btn-small" href="/token-margin/tools/llm-cost-calculator.html">Open the calculator</a>
+        </div>
+      </aside></div></div>
+</main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="/token-margin/"><span class="brand-mark" aria-hidden="true">%</span><span>TokenMargin</span></a>
+          <p>Free calculators that turn vendor price lists into decisions: what a feature costs, what a customer is worth, and when a product breaks even.</p>
+        </div>
+        <div class="footer-col">
+          <h2>Calculators</h2>
+          <ul>
+            <li><a href="/token-margin/tools/llm-cost-calculator.html">LLM API cost calculator</a></li>
+            <li><a href="/token-margin/tools/saas-margin-calculator.html">SaaS margin calculator</a></li>
+            <li><a href="/token-margin/guides/index.html">All guides</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Guides</h2>
+          <ul>
+            <li><a href="/token-margin/guides/llm-api-pricing-compared-2026.html">OpenAI vs Claude vs Gemini API pricing in 2026</a></li>
+            <li><a href="/token-margin/guides/how-to-calculate-llm-api-cost.html">How to calculate LLM API cost per user</a></li>
+            <li><a href="/token-margin/guides/cut-llm-api-costs.html">Nine ways to cut LLM API costs without hurting quality</a></li>
+            <li><a href="/token-margin/guides/reconcile-llm-invoice.html">Why your LLM invoice is higher than your estimate</a></li>
+            <li><a href="/token-margin/guides/saas-gross-margin-benchmarks.html">SaaS gross margin benchmarks for AI products</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Site</h2>
+          <ul>
+            <li><a href="/token-margin/about.html">About</a></li>
+            <li><a href="/token-margin/methodology.html">Methodology</a></li>
+            <li><a href="/token-margin/contact.html">Contact</a></li>
+            <li><a href="/token-margin/privacy.html">Privacy</a></li>
+            <li><a href="/token-margin/terms.html">Terms</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 TokenMargin. Estimates only — verify rates before you commit.</span>
+        <span>Pricing checked 8 December 2026 · Not affiliated with OpenAI, Anthropic, Google, Polar, Stripe, RapidAPI or Apify.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/token-margin/assets/js/ui.js" defer></script>
+</body>
+</html>

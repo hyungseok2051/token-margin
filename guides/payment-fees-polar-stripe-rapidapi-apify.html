@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Polar vs Stripe vs RapidAPI vs Apify fees in 2026 — TokenMargin</title>
+  <meta name="description" content="What each platform keeps per sale, including international card surcharges, payout fees and monthly plans, with break-even sales for Polar&#x27;s paid tiers.">
+  <link rel="canonical" href="https://hyungseok2051.github.io/token-margin/guides/payment-fees-polar-stripe-rapidapi-apify.html">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0c0f17" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="TokenMargin">
+  <meta property="og:title" content="Polar vs Stripe vs RapidAPI vs Apify fees in 2026 — TokenMargin">
+  <meta property="og:description" content="What each platform keeps per sale, including international card surcharges, payout fees and monthly plans, with break-even sales for Polar&#x27;s paid tiers.">
+  <meta property="og:url" content="https://hyungseok2051.github.io/token-margin/guides/payment-fees-polar-stripe-rapidapi-apify.html">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Polar vs Stripe vs RapidAPI vs Apify fees in 2026 — TokenMargin">
+  <meta name="twitter:description" content="What each platform keeps per sale, including international card surcharges, payout fees and monthly plans, with break-even sales for Polar&#x27;s paid tiers.">
+  <link rel="icon" href="/token-margin/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/token-margin/assets/css/site.css">
+  <script src="/token-margin/assets/js/theme.js"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "What payment and marketplace fees really cost",
+  "description": "What each platform keeps per sale, including international card surcharges, payout fees and monthly plans, with break-even sales for Polar's paid tiers.",
+  "datePublished": "2026-12-08",
+  "dateModified": "2026-12-08",
+  "inLanguage": "en",
+  "wordCount": 1115,
+  "author": {
+    "@type": "Organization",
+    "name": "TokenMargin",
+    "url": "https://hyungseok2051.github.io/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TokenMargin",
+    "url": "https://hyungseok2051.github.io/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://hyungseok2051.github.io/assets/favicon.svg"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://hyungseok2051.github.io/token-margin/guides/payment-fees-polar-stripe-rapidapi-apify.html"
+  }
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://hyungseok2051.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://hyungseok2051.github.io/guides/index.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "What payment and marketplace fees really cost",
+      "item": "https://hyungseok2051.github.io/guides/payment-fees-polar-stripe-rapidapi-apify.html"
+    }
+  ]
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is Polar cheaper than Stripe?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Almost never on transaction cost alone: Polar Starter is 5% + $0.50 against Stripe's 2.9% + $0.30. Polar's value is being the merchant of record — it handles sales tax, refunds and chargebacks. If those tasks would otherwise cost you an accountant or a tax tool, the difference can be worth it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is RapidAPI's 25% fee so high?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is a marketplace fee, not a processing fee. RapidAPI brings developers who are already looking for an API, handles billing and metering, and pays out monthly. The trade is distribution against margin; a product with its own audience usually does better selling directly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I still pay Stripe fees inside Polar?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Polar's published fee is all-in for the transaction, and it absorbs the underlying processing cost. What it passes through is the payout fee when you withdraw your balance."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do refunds affect fees?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The transaction fee is not returned when you refund, on either Polar or Stripe. A refunded sale therefore costs you the fee twice in effect: once on the original charge and again on the replacement charge if the customer buys again."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body data-page="guides">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/token-margin/">
+        <span class="brand-mark" aria-hidden="true">%</span>
+        <span>TokenMargin</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/token-margin/tools/llm-cost-calculator.html">LLM cost calculator</a>
+        <a href="/token-margin/tools/saas-margin-calculator.html">Margin calculator</a>
+        <a href="/token-margin/guides/index.html" aria-current="page">Guides</a>
+        <a href="/token-margin/methodology.html">Methodology</a>
+        <a href="/token-margin/about.html">About</a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch colour theme" title="Switch colour theme">
+          <span class="icon-sun" aria-hidden="true">☀</span><span class="icon-moon" aria-hidden="true">☾</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  <nav class="breadcrumbs wrap" aria-label="Breadcrumb"><ol><li><a href="/token-margin/">Home</a></li><li><a href="/token-margin/guides/index.html">Guides</a></li><li aria-current="page">What payment and marketplace fees really cost</li></ol></nav><main id="main">
+<div class="wrap"><header class="page-header"><p class="eyebrow">Payments</p><h1>What payment and marketplace fees really cost</h1><p class="lead">What each platform keeps per sale, including international card surcharges, payout fees and monthly plans, with break-even sales for Polar&#x27;s paid tiers.</p><p class="meta-line"><span>Updated 8 December 2026</span><span>5 min read</span><span>Rates checked against vendor pages</span></p></header><div class="article-layout"><article class="prose"><p>The fee you pay to get paid is a permanent tax on every sale, and it varies by more than five percentage points between platforms that all describe themselves as simple. On a $19 product that difference is the entire marketing budget. This guide prices the four platforms most often used by small API and AI products — Polar, Stripe, RapidAPI and Apify — on the same sales, using their published rates.</p>
+
+<h2 id="rates">The published rates</h2>
+<div class="table-wrap">
+  <table>
+    <caption>Platform fees as published, 8 December 2026</caption>
+    <thead><tr><th scope="col">Platform</th><th scope="col">Per transaction</th><th scope="col">Monthly</th><th scope="col">Extras</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Polar Starter</th><td>5% + $0.50</td><td>$0</td><td>+1.5% non-US cards; $15 dispute fee</td></tr>
+      <tr><th scope="row">Polar Pro</th><td>3.8% + $0.40</td><td>$20</td><td>Same extras</td></tr>
+      <tr><th scope="row">Polar Growth</th><td>3.6% + $0.35</td><td>$100</td><td>Same extras</td></tr>
+      <tr><th scope="row">Polar Scale</th><td>3.4% + $0.30</td><td>$400</td><td>Same extras</td></tr>
+      <tr><th scope="row">Stripe (direct)</th><td>2.9% + $0.30</td><td>$0</td><td>+1.5% international, +1% conversion, $15 dispute</td></tr>
+      <tr><th scope="row">RapidAPI</th><td>25% flat</td><td>$0</td><td>PayPal payout ~2%, capped at $20</td></tr>
+      <tr><th scope="row">Apify Store</th><td>20% of Actor revenue</td><td>$0</td><td>Platform usage deducted from payout</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>Two of these are merchant-of-record products and two are marketplaces, which makes a naive comparison unfair in both directions. Polar sells on your behalf: it calculates, collects and remits sales tax, handles refunds and absorbs chargebacks as the seller of record. Stripe processes the payment but leaves you as the seller, responsible for tax registration, VAT returns and dispute responses. RapidAPI and Apify bring their own customers to you, which is what the 25% and 20% buy — distribution, not just processing.</p>
+
+<h2 id="same-price">The same sale on each platform</h2>
+<p>Fees on a single transaction, before any international surcharge:</p>
+<div class="table-wrap">
+  <table>
+    <caption>Fee and effective rate by price point</caption>
+    <thead>
+      <tr><th scope="col">Price</th><th scope="col" class="num">Polar Starter</th><th scope="col" class="num">Polar Pro</th><th scope="col" class="num">Stripe</th><th scope="col" class="num">RapidAPI</th><th scope="col" class="num">Apify</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">$9</th><td class="num">$0.95 (10.6%)</td><td class="num">$0.74 (8.2%)</td><td class="num">$0.56 (6.2%)</td><td class="num">$2.25 (25%)</td><td class="num">$1.80 (20%)</td></tr>
+      <tr><th scope="row">$19</th><td class="num">$1.45 (7.6%)</td><td class="num">$1.12 (5.9%)</td><td class="num">$0.85 (4.5%)</td><td class="num">$4.75 (25%)</td><td class="num">$3.80 (20%)</td></tr>
+      <tr><th scope="row">$49</th><td class="num">$2.95 (6.0%)</td><td class="num">$2.26 (4.6%)</td><td class="num">$1.72 (3.5%)</td><td class="num">$12.25 (25%)</td><td class="num">$9.80 (20%)</td></tr>
+      <tr><th scope="row">$99</th><td class="num">$5.45 (5.5%)</td><td class="num">$4.16 (4.2%)</td><td class="num">$3.17 (3.2%)</td><td class="num">$24.75 (25%)</td><td class="num">$19.80 (20%)</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>Polar Pro figures exclude its $20 monthly fee; marketplaces exclude payout costs. The pattern is the important part: percentage-plus-fixed pricing punishes small tickets. At $9, Polar Starter keeps 10.6% while Stripe keeps 6.2%, and both are far cheaper than a 25% marketplace cut — but neither brings you a single customer.</p>
+
+<h2 id="hidden">The fees that are easy to miss</h2>
+<h3>International cards</h3>
+<p>Polar and Stripe both add 1.5% when the card is issued outside the United States, and for a global developer product a large share of customers pay with non-US cards. At a 40% international share that is an extra 0.6% of revenue — enough to erase the gap between two Polar plans at low volume.</p>
+
+<h3>Tax-inclusive fee bases</h3>
+<p>Polar calculates its fee on the total the customer pays, including tax. A $30 sale to a Swedish customer with 25% VAT is a $37.50 charge, and the 5% + $0.50 fee becomes $2.38 — 7.9% of your $30, not 6.7%. If you sell to consumers in the EU or UK, model the fee on the tax-inclusive amount.</p>
+
+<h3>Payout and currency costs</h3>
+<p>Polar passes through Stripe's payout fees without markup: roughly 0.25% + $0.25 per payout plus a cross-border fee that varies by country. RapidAPI pays only through PayPal, takes about 2% with a $20 cap, and pays roughly a month after the month ends. On a $49 sale that payout fee is small; on a month of accumulated payouts the cap helps.</p>
+
+<h3>Disputes</h3>
+<p>A chargeback costs about $15 on both Polar and Stripe regardless of outcome. At 100 sales a month, a 0.5% dispute rate is $7.50 — not fatal, but a reason to keep refunds easy.</p>
+
+<h2 id="when-plans-pay-off">When Polar's paid plans pay off</h2>
+<p>Polar publishes the break-even points against Starter: Pro at about $1,379 in monthly sales, Growth at about $5,634 and Scale at about $19,048. The arithmetic is straightforward: Pro costs $20 a month and saves 1.2% plus $0.10 per transaction, so at 50 sales of $29 it saves $17.40 + $5.00 = $22.40, which just covers the subscription. Below that volume, Starter is cheaper.</p>
+<p>This is the sort of calculation the <a href="/token-margin/tools/saas-margin-calculator.html">margin calculator</a> does per customer, and it is worth running before choosing a plan: many products stay on Starter for a year longer than they need to, and a few upgrade on the strength of one good month.</p>
+
+<h2 id="choosing">Choosing between them</h2>
+<p>If you sell to consumers in many countries and do not want to register for VAT in each one, a merchant of record earns its 2–3% premium in admin saved. If you sell to businesses in one currency, Stripe is cheaper and you probably already need a tax tool. If you have no audience, a marketplace's 20–25% is the price of distribution and may still be the best deal available — as long as the platform's commission is counted as a cost of acquisition, not a processing fee. What does not work is picking a platform on headline percentage alone and discovering the fixed fee, the surcharge and the payout cost after pricing the product.</p>
+<p>Once you have picked one, carry the fee into the <a href="/token-margin/tools/saas-margin-calculator.html">margin calculator</a> so that break-even includes it. The <a href="/token-margin/guides/break-even-subscribers.html">break-even guide</a> shows how a 6% fee changes the subscriber count, <a href="/token-margin/guides/saas-gross-margin-benchmarks.html">the margin benchmarks</a> explain what a healthy number looks like after fees, and the <a href="/token-margin/methodology.html">methodology page</a> lists the fee sources used here.</p>
+
+<div class="faq">
+  <h2 id="faq">Frequently asked questions</h2>
+  <details>
+    <summary>Is Polar cheaper than Stripe?</summary>
+    <p>Almost never on transaction cost alone: Polar Starter is 5% + $0.50 against Stripe's 2.9% + $0.30. Polar's value is being the merchant of record — it handles sales tax, refunds and chargebacks. If those tasks would otherwise cost you an accountant or a tax tool, the difference can be worth it.</p>
+  </details>
+  <details>
+    <summary>Why is RapidAPI's 25% fee so high?</summary>
+    <p>It is a marketplace fee, not a processing fee. RapidAPI brings developers who are already looking for an API, handles billing and metering, and pays out monthly. The trade is distribution against margin; a product with its own audience usually does better selling directly.</p>
+  </details>
+  <details>
+    <summary>Do I still pay Stripe fees inside Polar?</summary>
+    <p>No. Polar's published fee is all-in for the transaction, and it absorbs the underlying processing cost. What it passes through is the payout fee when you withdraw your balance.</p>
+  </details>
+  <details>
+    <summary>How do refunds affect fees?</summary>
+    <p>The transaction fee is not returned when you refund, on either Polar or Stripe. A refunded sale therefore costs you the fee twice in effect: once on the original charge and again on the replacement charge if the customer buys again.</p>
+  </details>
+</div>
+<!-- AdSense: in-article ad unit goes here after approval (see DEPLOY_WEBTOOL_KO.md) --></article><aside class="article-aside">
+        <nav class="toc" aria-label="On this page">
+          <h2>On this page</h2>
+          <ol><li><a href="#rates">The published rates</a></li><li><a href="#same-price">The same sale on each platform</a></li><li><a href="#hidden">The fees that are easy to miss</a></li><li><a href="#when-plans-pay-off">When Polar&#x27;s paid plans pay off</a></li><li><a href="#choosing">Choosing between them</a></li><li><a href="#faq">Frequently asked questions</a></li></ol>
+        </nav>
+        <div class="aside-card">
+          <h2>Run your own numbers</h2>
+          <p>Put your token counts into the calculator and see the monthly bill before you commit to a model.</p>
+          <a class="btn btn-small" href="/token-margin/tools/llm-cost-calculator.html">Open the calculator</a>
+        </div>
+      </aside></div></div>
+</main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="/token-margin/"><span class="brand-mark" aria-hidden="true">%</span><span>TokenMargin</span></a>
+          <p>Free calculators that turn vendor price lists into decisions: what a feature costs, what a customer is worth, and when a product breaks even.</p>
+        </div>
+        <div class="footer-col">
+          <h2>Calculators</h2>
+          <ul>
+            <li><a href="/token-margin/tools/llm-cost-calculator.html">LLM API cost calculator</a></li>
+            <li><a href="/token-margin/tools/saas-margin-calculator.html">SaaS margin calculator</a></li>
+            <li><a href="/token-margin/guides/index.html">All guides</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Guides</h2>
+          <ul>
+            <li><a href="/token-margin/guides/llm-api-pricing-compared-2026.html">OpenAI vs Claude vs Gemini API pricing in 2026</a></li>
+            <li><a href="/token-margin/guides/how-to-calculate-llm-api-cost.html">How to calculate LLM API cost per user</a></li>
+            <li><a href="/token-margin/guides/cut-llm-api-costs.html">Nine ways to cut LLM API costs without hurting quality</a></li>
+            <li><a href="/token-margin/guides/reconcile-llm-invoice.html">Why your LLM invoice is higher than your estimate</a></li>
+            <li><a href="/token-margin/guides/saas-gross-margin-benchmarks.html">SaaS gross margin benchmarks for AI products</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Site</h2>
+          <ul>
+            <li><a href="/token-margin/about.html">About</a></li>
+            <li><a href="/token-margin/methodology.html">Methodology</a></li>
+            <li><a href="/token-margin/contact.html">Contact</a></li>
+            <li><a href="/token-margin/privacy.html">Privacy</a></li>
+            <li><a href="/token-margin/terms.html">Terms</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 TokenMargin. Estimates only — verify rates before you commit.</span>
+        <span>Pricing checked 8 December 2026 · Not affiliated with OpenAI, Anthropic, Google, Polar, Stripe, RapidAPI or Apify.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/token-margin/assets/js/ui.js" defer></script>
+</body>
+</html>
