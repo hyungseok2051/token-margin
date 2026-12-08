@@ -1,0 +1,24 @@
+# TokenMargin
+
+> Free calculators and guides for LLM API costs and SaaS unit economics.
+
+## Calculators
+- [LLM token & API cost calculator](https://hyungseok2051.github.io/token-margin/tools/llm-cost-calculator.html): 19 OpenAI, Claude and Gemini models, caching and batch pricing.
+- [SaaS margin & break-even calculator](https://hyungseok2051.github.io/token-margin/tools/saas-margin-calculator.html): Polar, Stripe, RapidAPI and Apify fees, refunds, free users, break-even subscribers.
+
+## Guides
+- [OpenAI vs Claude vs Gemini API pricing in 2026](https://hyungseok2051.github.io/token-margin/guides/llm-api-pricing-compared-2026.html)
+- [How to calculate LLM API cost per user](https://hyungseok2051.github.io/token-margin/guides/how-to-calculate-llm-api-cost.html)
+- [Nine ways to cut LLM API costs without hurting quality](https://hyungseok2051.github.io/token-margin/guides/cut-llm-api-costs.html)
+- [Why your LLM invoice is higher than your estimate](https://hyungseok2051.github.io/token-margin/guides/reconcile-llm-invoice.html)
+- [SaaS gross margin benchmarks for AI products](https://hyungseok2051.github.io/token-margin/guides/saas-gross-margin-benchmarks.html)
+- [What payment and marketplace fees really cost](https://hyungseok2051.github.io/token-margin/guides/payment-fees-polar-stripe-rapidapi-apify.html)
+- [How to find your break-even subscriber count](https://hyungseok2051.github.io/token-margin/guides/break-even-subscribers.html)
+- [The real cost of a free tier](https://hyungseok2051.github.io/token-margin/guides/free-tier-unit-economics.html)
+- [Per seat, per call or credits: how to package an API](https://hyungseok2051.github.io/token-margin/guides/api-pricing-models-compared.html)
+
+## Reference
+- [Methodology and pricing sources](https://hyungseok2051.github.io/token-margin/methodology.html)
+- [About](https://hyungseok2051.github.io/token-margin/about.html)
+
+Pricing checked 2026-12-08. Estimates only; confirm rates with each vendor.

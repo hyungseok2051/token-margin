@@ -1,0 +1,9 @@
+# TokenMargin — all crawlers welcome
+User-agent: *
+Allow: /
+
+# Ad crawlers need explicit permission to check ad-relevant pages.
+User-agent: Mediapartners-Google
+Allow: /
+
+Sitemap: https://hyungseok2051.github.io/token-margin/sitemap.xml
