@@ -278,6 +278,92 @@
     return { maxSubscribers: max, series: series };
   }
 
+  /**
+   * One plan, one customer: turn a token workload into margin, break-even and a price target.
+   * cfg: { modelId, requestsPerMonth, inputTokens, outputTokens, cachedSharePct, batch,
+   *        price, platform, subscribers, infraMonthly, supportPerPayer, freePerPayer,
+   *        freeUserCostRatio, targetMarginPct, custom }
+   */
+  function planMargin(cfg) {
+    cfg = cfg || {};
+    var requestsPerMonth = Math.max(0, num(cfg.requestsPerMonth, 600));
+    var requestsPerDay = requestsPerMonth / 30;
+    var workload = {
+      modelId: cfg.modelId,
+      inputTokens: cfg.inputTokens,
+      outputTokens: cfg.outputTokens,
+      requestsPerDay: requestsPerDay,
+      cachedSharePct: cfg.cachedSharePct,
+      batch: cfg.batch,
+      days: 30,
+      custom: cfg.custom
+    };
+    var cost = llmCost(workload);
+    var apiPerCustomer = cost.monthly;
+
+    var freePerPayer = Math.max(0, num(cfg.freePerPayer, 0));
+    var freeRatio = clamp(num(cfg.freeUserCostRatio, 0), 0, 200) / 100;
+    var freeCostPerUser = apiPerCustomer * freeRatio;
+    var supportPerPayer = Math.max(0, num(cfg.supportPerPayer, 0));
+    var targetMarginPct = clamp(num(cfg.targetMarginPct, 70), 0, 99);
+
+    var marginCfg = {
+      price: Math.max(0, num(cfg.price, 0)),
+      platform: cfg.platform || 'polar-starter',
+      custom: cfg.custom,
+      subscribers: Math.max(0, num(cfg.subscribers, 0)),
+      llmPerPayer: apiPerCustomer,
+      supportPerPayer: supportPerPayer,
+      freePerPayer: freePerPayer,
+      freeCostPerUser: freeCostPerUser,
+      infraMonthly: Math.max(0, num(cfg.infraMonthly, 0)),
+      otherFixedMonthly: 0
+    };
+    var economics = margin(marginCfg);
+
+    // Price that lands exactly on the target gross margin.
+    var targetPrice = null;
+    var platform = economics ? { key: economics.platformKey } : null;
+    if (cost.monthly >= 0) {
+      targetPrice = solveMarginPrice(marginCfg, targetMarginPct);
+    }
+
+    // Largest API spend per paying customer that still hits the target margin.
+    var headroom = Math.max(0, economics.netRevenuePerPayer * (1 - targetMarginPct / 100) - supportPerPayer);
+    var maxApiCost = headroom / (1 + freePerPayer * freeRatio);
+
+    return {
+      workload: cost,
+      requestsPerMonth: requestsPerMonth,
+      apiPerCustomer: apiPerCustomer,
+      apiPerCustomerYear: apiPerCustomer * 12,
+      freeCostPerUser: freeCostPerUser,
+      targetMarginPct: targetMarginPct,
+      targetPrice: targetPrice,
+      maxApiCost: maxApiCost,
+      margin: economics,
+      platformKey: platform ? platform.key : null
+    };
+  }
+
+  /** Smallest price whose gross margin reaches targetPct. */
+  function solveMarginPrice(cfg, targetPct) {
+    function marginAt(price) {
+      var copy = {};
+      for (var k in cfg) { if (Object.prototype.hasOwnProperty.call(cfg, k)) copy[k] = cfg[k]; }
+      copy.price = price;
+      return marginCore(copy).grossMarginPct;
+    }
+    var low = 0;
+    var high = 1000000;
+    if (marginAt(high) < targetPct) return null;
+    for (var i = 0; i < 90; i++) {
+      var mid = (low + high) / 2;
+      if (marginAt(mid) >= targetPct) high = mid; else low = mid;
+    }
+    return Math.ceil(high * 100) / 100;
+  }
+
   function formatUSD(value) {
     var v = Number(value);
     if (!isFinite(v)) return '—';
@@ -313,6 +399,8 @@
     compareModels: compareModels,
     margin: margin,
     marginCore: marginCore,
+    planMargin: planMargin,
+    solveMarginPrice: solveMarginPrice,
     subscriberCurve: subscriberCurve,
     solveBreakevenPrice: solveBreakevenPrice,
     ratesFor: ratesFor,
