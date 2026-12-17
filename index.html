@@ -88,6 +88,7 @@
         <span>TokenMargin</span>
       </a>
       <nav class="site-nav" aria-label="Main">
+        <a href="/token-margin/tools/token-margin-calculator.html">Tokens → margin</a>
         <a href="/token-margin/tools/llm-cost-calculator.html">LLM cost calculator</a>
         <a href="/token-margin/tools/saas-margin-calculator.html">Margin calculator</a>
         <a href="/token-margin/guides/index.html">Guides</a>
@@ -104,9 +105,10 @@
   <div class="wrap">
     <p class="eyebrow">Free · runs in your browser · no signup</p>
     <h1>Know what your AI costs before you ship it.</h1>
-    <p class="lead">Two calculators for the same question asked at different scales: what does one million tokens cost, and what does one customer cost? Rates are checked against vendor pages, not scraped from memory.</p>
+    <p class="lead">Three calculators for the same question asked at different scales: what does one million tokens cost, what does one customer cost, and what does a whole product earn? Rates are checked against vendor pages, not scraped from memory. No signup.</p>
     <div class="hero-actions">
-      <a class="btn" href="/token-margin/tools/llm-cost-calculator.html">Calculate LLM spend</a>
+      <a class="btn" href="/token-margin/tools/token-margin-calculator.html">Price one customer</a>
+      <a class="btn btn-secondary" href="/token-margin/tools/llm-cost-calculator.html">Calculate LLM spend</a>
       <a class="btn btn-secondary" href="/token-margin/tools/saas-margin-calculator.html">Model your margin</a>
     </div>
     <div class="badge-row">
@@ -141,15 +143,20 @@
       </div>
       <div class="result-hero" id="q-results" aria-live="polite"></div>
       <noscript><p class="callout warn"><strong>The quick estimate needs JavaScript.</strong> The full rate tables are published in <a href="/token-margin/guides/llm-api-pricing-compared-2026.html">the pricing comparison</a>.</p></noscript>
-      <p class="footnote" id="q-note">Standard list prices, 30-day month, no caching or batch discount. <a href="/token-margin/tools/llm-cost-calculator.html">Open the full calculator</a> for caching, batch pricing and a model-by-model comparison.</p>
+      <p class="footnote" id="q-note">Standard list prices, 30-day month, no caching or batch discount. <a href="/token-margin/tools/token-margin-calculator.html">Price a whole customer</a> for margin and break-even, or <a href="/token-margin/tools/llm-cost-calculator.html">open the cost calculator</a> for caching, batch pricing and a model-by-model comparison.</p>
     </div>
   </div>
 </section>
 
 <section class="section">
   <div class="wrap">
-    <h2 class="mt-0">Two questions, two calculators</h2>
+    <h2 class="mt-0">Three ways in</h2>
     <div class="card-grid">
+      <article class="card feature-card">
+        <h3>Tokens → margin (one screen)</h3>
+        <p>Pick a model, describe what one customer does in a month and set your price. Get the API cost per customer, gross margin after fees, break-even customers and the price you need for a target margin.</p>
+        <a class="link-arrow" href="/token-margin/tools/token-margin-calculator.html">Open the margin-per-customer calculator →</a>
+      </article>
       <article class="card feature-card">
         <h3>LLM token &amp; API cost</h3>
         <p>Turn token counts into a monthly bill across 19 current models. Compare what a chatbot, a RAG answer or an agent step costs per request, with cached input and batch discounts applied.</p>
@@ -248,7 +255,8 @@
         <div class="footer-col">
           <h2>Calculators</h2>
           <ul>
-            <li><a href="/token-margin/tools/llm-cost-calculator.html">LLM API cost calculator</a></li>
+                        <li><a href="/token-margin/tools/token-margin-calculator.html">Tokens → margin calculator</a></li>
+<li><a href="/token-margin/tools/llm-cost-calculator.html">LLM API cost calculator</a></li>
             <li><a href="/token-margin/tools/saas-margin-calculator.html">SaaS margin calculator</a></li>
             <li><a href="/token-margin/guides/index.html">All guides</a></li>
           </ul>
