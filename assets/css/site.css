@@ -714,3 +714,12 @@ details.advanced[open] summary { margin-bottom: 0.8rem; }
   .card, .table-wrap, .guide-item { box-shadow: none; }
   a { color: #000; }
 }
+
+/* Token-to-margin calculator: colour the headline numbers by health. */
+.result-tile.good { border-color: var(--good); }
+.result-tile.good .result-value { color: var(--good); }
+.result-tile.warn { border-color: var(--warn); }
+.result-tile.warn .result-value { color: var(--warn); }
+.result-tile.bad { border-color: var(--bad); }
+.result-tile.bad .result-value { color: var(--bad); }
+td.neg { color: var(--bad); }
