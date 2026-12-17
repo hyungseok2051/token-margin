@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Product Margin Calculator: tokens, margin, break-even — TokenMargin</title>
+  <meta name="description" content="Turn a token workload into unit economics: pick a model, set requests and tokens per customer and your price, then see API cost, gross margin, break-even customers and the price you need. Free, no signup.">
+  <link rel="canonical" href="https://hyungseok2051.github.io/token-margin/tools/token-margin-calculator.html">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0c0f17" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TokenMargin">
+  <meta property="og:title" content="AI Product Margin Calculator: tokens, margin, break-even — TokenMargin">
+  <meta property="og:description" content="Pick a model, set the workload per customer and your price, and see the API cost, gross margin, break-even customers and the price you need for a target margin.">
+  <meta property="og:url" content="https://hyungseok2051.github.io/token-margin/tools/token-margin-calculator.html">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="AI Product Margin Calculator — TokenMargin">
+  <meta name="twitter:description" content="From tokens to margin in one screen: API cost per customer, gross margin, break-even customers, price for a target margin.">
+  <link rel="icon" href="/token-margin/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/token-margin/assets/css/site.css">
+  <script src="/token-margin/assets/js/theme.js"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "AI Product Margin Calculator",
+  "url": "https://hyungseok2051.github.io/token-margin/tools/token-margin-calculator.html",
+  "applicationCategory": "BusinessApplication",
+  "applicationSubCategory": "Margin calculator",
+  "operatingSystem": "Any (runs in the browser)",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Turn a token workload into unit economics: API cost per customer, gross margin, break-even customers and the price needed for a target margin. Rates for 19 OpenAI, Claude and Gemini models plus payment fees.",
+  "publisher": {
+    "@type": "Organization",
+    "name": "TokenMargin",
+    "url": "https://hyungseok2051.github.io/"
+  }
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://hyungseok2051.github.io/token-margin/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Tools",
+      "item": "https://hyungseok2051.github.io/token-margin/tools/token-margin-calculator.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Token-to-margin calculator",
+      "item": "https://hyungseok2051.github.io/token-margin/tools/token-margin-calculator.html"
+    }
+  ]
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What gross margin should an AI subscription product have?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Most software subscriptions run 75–85% gross margin. Token cost makes an AI product different: every active customer adds a real, variable bill. A useful working target is 70–80% gross margin after payment fees, inference, support and the free users each paying customer carries."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I work out my API cost per customer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Count the requests one customer makes in a month, multiply by the average input and output tokens per request, and apply the model's published price per million tokens. That is the workload the calculator converts into dollars. If you do not know the averages yet, use the invoice: monthly token spend divided by paying customers gives the same number."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many customers do I need to break even?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Break-even customers equals fixed monthly cost divided by contribution per customer, where contribution is net revenue after payment fees and refunds minus variable cost (API, support and free users). The calculator rounds this up and shows the fixed cost it is covering."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does a cheaper model always improve margin?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only if it keeps the product good enough to charge for. The model table shows the margin each model would produce at the same price and workload, which is the honest way to compare: a budget model can lift margin by tens of points, but a worse answer can cost you the customer entirely."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body data-page="plan">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/token-margin/">
+        <span class="brand-mark" aria-hidden="true">%</span>
+        <span>TokenMargin</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/token-margin/tools/token-margin-calculator.html" aria-current="page">Tokens → margin</a>
+        <a href="/token-margin/tools/llm-cost-calculator.html">LLM cost calculator</a>
+        <a href="/token-margin/tools/saas-margin-calculator.html">Margin calculator</a>
+        <a href="/token-margin/guides/index.html">Guides</a>
+        <a href="/token-margin/methodology.html">Methodology</a>
+        <a href="/token-margin/about.html">About</a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch colour theme" title="Switch colour theme">
+          <span class="icon-sun" aria-hidden="true">☀</span><span class="icon-moon" aria-hidden="true">☾</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  <nav class="breadcrumbs wrap" aria-label="Breadcrumb"><ol><li><a href="/token-margin/">Home</a></li><li><a href="/token-margin/tools/token-margin-calculator.html">Tools</a></li><li aria-current="page">Token-to-margin calculator</li></ol></nav><main id="main">
+<div class="wrap"><header class="page-header"><p class="eyebrow">Calculator</p><h1>Tokens to margin: what one customer really earns you</h1><p class="lead">Pick the model, describe what one customer does in a month, set your price — and read the three numbers that decide whether the product works: API cost per customer, gross margin after fees, and the number of customers that covers your fixed costs.</p><p class="meta-line"><span>Updated 8 December 2026</span><span>Runs in your browser — no signup</span><span>19 models · payment fees included</span></p></header><div class="tool-layout">
+  <form class="card controls" id="plan-form" novalidate>
+    <div class="preset-row" role="group" aria-label="Product presets">
+      <button type="button" class="chip" data-preset="chat" aria-pressed="true">Chatbot</button>
+      <button type="button" class="chip" data-preset="rag" aria-pressed="false">RAG answer</button>
+      <button type="button" class="chip" data-preset="agent" aria-pressed="false">Code agent</button>
+      <button type="button" class="chip" data-preset="batch" aria-pressed="false">Batch summaries</button>
+    </div>
+
+    <div class="field">
+      <label for="plan-model">Model</label>
+      <select id="plan-model" name="model"></select>
+      <p class="hint">Rates are standard list prices per million tokens. Cached input and batch discounts are applied below.</p>
+    </div>
+
+    <fieldset>
+      <legend>What one customer does in a month</legend>
+      <div class="field">
+        <label for="plan-rpm">Requests per customer per month</label>
+        <input id="plan-rpm" name="rpm" type="number" min="0" step="10" value="600" inputmode="numeric">
+        <p class="hint">Divide your monthly request count by paying customers if you already have usage data.</p>
+      </div>
+      <div class="field-grid">
+        <div class="field">
+          <label for="plan-in">Input tokens per request</label>
+          <input id="plan-in" name="in" type="number" min="0" step="50" value="1200" inputmode="numeric">
+        </div>
+        <div class="field">
+          <label for="plan-out">Output tokens per request</label>
+          <input id="plan-out" name="out" type="number" min="0" step="50" value="400" inputmode="numeric">
+        </div>
+      </div>
+      <div class="field">
+        <label for="plan-cached">Share of input served from cache — <output id="plan-cached-out" for="plan-cached">0%</output></label>
+        <input id="plan-cached" name="cached" type="range" min="0" max="90" step="5" value="0">
+      </div>
+      <div class="field">
+        <label class="check"><input id="plan-batch" name="batch" type="checkbox"> Batch processing (50% cheaper, results within hours)</label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>What you charge</legend>
+      <div class="field-grid">
+        <div class="field">
+          <label for="plan-price">Price per customer / month (USD)</label>
+          <input id="plan-price" name="price" type="number" min="0" step="1" value="29" inputmode="decimal">
+        </div>
+        <div class="field">
+          <label for="plan-subs">Paying customers</label>
+          <input id="plan-subs" name="subs" type="number" min="0" step="5" value="50" inputmode="numeric">
+        </div>
+      </div>
+      <div class="field">
+        <label for="plan-platform">Where you sell</label>
+        <select id="plan-platform" name="platform"></select>
+        <p class="hint">Merchant-of-record platforms (Polar, Paddle, Lemon Squeezy) charge more but handle sales tax for you.</p>
+      </div>
+      <div class="field">
+        <label for="plan-target">Target gross margin — <output id="plan-target-out" for="plan-target">70%</output></label>
+        <input id="plan-target" name="target" type="range" min="30" max="90" step="5" value="70">
+        <p class="hint">The calculator solves the price and the API budget that reach this margin.</p>
+      </div>
+    </fieldset>
+
+    <details class="advanced">
+      <summary>Free users, support and fixed costs</summary>
+      <div class="field">
+        <label for="plan-free">Free users per paying customer</label>
+        <input id="plan-free" name="free" type="number" min="0" step="0.5" value="2" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label for="plan-freeratio">Free user costs this share of a paying user (%)</label>
+        <input id="plan-freeratio" name="freeratio" type="number" min="0" max="200" step="5" value="10" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label for="plan-support">Support cost per paying customer / month (USD)</label>
+        <input id="plan-support" name="support" type="number" min="0" step="0.25" value="0.50" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label for="plan-infra">Fixed monthly cost (hosting, tools, data) in USD</label>
+        <input id="plan-infra" name="infra" type="number" min="0" step="5" value="30" inputmode="numeric">
+      </div>
+    </details>
+
+    <details class="advanced" id="custom-rates">
+      <summary>Use my own token rates</summary>
+      <div class="field-grid">
+        <div class="field">
+          <label for="custom-input">Input $ / 1M</label>
+          <input id="custom-input" type="number" min="0" step="0.01" value="1.00" inputmode="decimal">
+        </div>
+        <div class="field">
+          <label for="custom-output">Output $ / 1M</label>
+          <input id="custom-output" type="number" min="0" step="0.01" value="4.00" inputmode="decimal">
+        </div>
+      </div>
+      <div class="field">
+        <label for="custom-cached">Cached input $ / 1M <span class="muted small">(optional)</span></label>
+        <input id="custom-cached" type="number" min="0" step="0.01" value="" placeholder="same as input" inputmode="decimal">
+      </div>
+      <p class="hint">Choose “Custom rates (below)” in the model list to use these numbers.</p>
+    </details>
+
+    <p class="footnote">Fees use each platform's published rates on 8 December 2026 and assume a monthly card payment with no international surcharge. Refund rates and support time are yours to set.</p>
+  </form>
+
+  <section class="results" aria-labelledby="plan-results-heading">
+    <noscript>
+      <div class="callout warn"><p><strong>This calculator needs JavaScript.</strong> It runs entirely in your browser — nothing is sent to a server. The arithmetic is described in <a href="/token-margin/guides/break-even-subscribers.html">the break-even guide</a> if you would rather do it by hand.</p></div>
+    </noscript>
+    <h2 id="plan-results-heading" class="sr-only">Cost, margin and break-even for one customer</h2>
+    <div class="result-hero" id="plan-summary" aria-live="polite"></div>
+
+    <div class="table-wrap">
+      <table id="breakdown-table">
+        <caption>Per paying customer, monthly</caption>
+        <tbody id="plan-breakdown"></tbody>
+      </table>
+    </div>
+
+    <div id="plan-insight" class="callout" hidden></div>
+
+    <div class="table-wrap" style="margin-top:1rem">
+      <table id="scale-table">
+        <caption>What happens as you grow</caption>
+        <thead>
+          <tr>
+            <th scope="col">Customers</th>
+            <th scope="col" class="num">MRR</th>
+            <th scope="col" class="num">API cost</th>
+            <th scope="col" class="num">Net revenue</th>
+            <th scope="col" class="num">Monthly profit</th>
+            <th scope="col" class="num">Margin</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div class="table-wrap" style="margin-top:1rem">
+      <table id="model-table">
+        <caption>Same price and workload, every model — best margin first</caption>
+        <thead>
+          <tr>
+            <th scope="col">Model</th>
+            <th scope="col" class="num">In $/1M</th>
+            <th scope="col" class="num">API / customer</th>
+            <th scope="col" class="num">Margin</th>
+            <th scope="col" class="num">Profit / month</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <p class="footnote" id="share-line">
+      <button class="btn btn-secondary btn-small" type="button" id="share-btn">Copy a link to these numbers</button>
+      <span id="share-status" class="muted small" role="status"></span>
+    </p>
+  </section>
+</div>
+
+<section class="section">
+  <div>
+    <h2>The three numbers that decide an AI product</h2>
+    <p>An AI subscription is a normal subscription with an unusual cost structure: revenue is fixed per month, but every active customer generates a token bill that moves with how much they use the product. Three numbers tell you whether that works. <strong>API cost per customer</strong> is the bill one paying customer creates. <strong>Gross margin</strong> is what is left of their payment after the payment processor, refunds, inference, support and the free users they carry. <strong>Break-even customers</strong> is fixed monthly cost divided by that leftover — how many paying customers before the product pays for itself.</p>
+    <p>This calculator joins the two halves of the site in one screen. The <a href="/token-margin/tools/llm-cost-calculator.html">LLM cost calculator</a> answers "what does this workload cost across models"; the <a href="/token-margin/tools/saas-margin-calculator.html">SaaS margin calculator</a> answers "what do fees, support and free users do to the margin". Here the first answer is fed into the second, because in practice nobody types a token cost into a margin model by hand.</p>
+
+    <h2>How the numbers are built</h2>
+    <p>Requests per customer per month are converted to a daily rate (a 30-day month), multiplied by the input and output tokens you enter, and priced with the model's published rate per million tokens. Cached input is billed at the cached rate for the share you mark; batch processing halves every token charge. That figure becomes the inference line of the margin model, which subtracts the platform's percentage and fixed fee, an assumed refund loss, support cost per customer, and the cost of the free users each paying customer carries.</p>
+    <p>The price target is solved rather than guessed: the calculator searches for the lowest price whose gross margin reaches your target, and separately reports the largest API spend per customer that still fits inside that target at today's price. If token spend is above it, no pricing trick saves the unit economics — the workload has to come down.</p>
+
+    <h2>What it leaves out</h2>
+    <p>Annual plans with a discount, usage-based overage, taxes, and one-off onboarding work are not modelled here; run the margin calculator for annual billing and add a discount there. Model prices move, and premium tiers (long context, priority, fine-tuning, tool calls) are not included. Retries, failed generations and evaluation traffic typically add 10–25% to a clean estimate, so leave headroom in the target margin rather than modelling them exactly.</p>
+
+    <div class="faq">
+      <h2>Questions</h2>
+      <details>
+        <summary>What gross margin should an AI subscription product have?</summary>
+        <p>Most software subscriptions run 75–85% gross margin. Token cost makes an AI product different: every active customer adds a real, variable bill, and heavy users can cost several times the average. A working target is 70–80% gross margin after payment fees, inference, support and free users — high enough to absorb the customers who use the product the most.</p>
+      </details>
+      <details>
+        <summary>How do I find my requests and tokens per customer?</summary>
+        <p>If you have telemetry, divide monthly requests by active paying customers and take the median input and output tokens from your logs. If you do not, use the invoice: monthly token spend divided by paying customers is your API cost per customer, and you can adjust the workload until the calculator reproduces that number. Either direction gets you to the same place.</p>
+      </details>
+      <details>
+        <summary>Why does the calculator ask about free users?</summary>
+        <p>Because they are paid for by someone: the paying customers. If every paying customer brings two free users who cost 10% of a paying customer's tokens, that is an extra 20% of inference cost hidden inside the margin. Leaving it out is the most common way an AI product looks 90% margin and bills like 75%.</p>
+      </details>
+      <details>
+        <summary>Should I lower the price or cut the token cost?</summary>
+        <p>Cut cost first when margin is negative or under 50%: cheaper model, shorter prompts, cached prefixes, batch jobs for slow paths. Raise the price when margin is fine but the product is underpriced relative to the value delivered. In practice most early AI products do both, and the free model table shows how much room each model leaves you.</p>
+      </details>
+    </div>
+
+    <p class="footnote" style="margin-top:1.5rem">Related: <a href="/token-margin/tools/llm-cost-calculator.html">LLM API cost calculator</a> · <a href="/token-margin/tools/saas-margin-calculator.html">SaaS margin calculator</a> · <a href="/token-margin/guides/break-even-subscribers.html">How to find break-even subscribers</a> · <a href="/token-margin/guides/saas-gross-margin-benchmarks.html">SaaS gross margin benchmarks</a></p>
+  </div>
+</section>
+</div>
+</main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="/token-margin/"><span class="brand-mark" aria-hidden="true">%</span><span>TokenMargin</span></a>
+          <p>Free calculators that turn vendor price lists into decisions: what a feature costs, what a customer is worth, and when a product breaks even.</p>
+        </div>
+        <div class="footer-col">
+          <h2>Calculators</h2>
+          <ul>
+                        <li><a href="/token-margin/tools/token-margin-calculator.html">Tokens → margin calculator</a></li>
+<li><a href="/token-margin/tools/llm-cost-calculator.html">LLM API cost calculator</a></li>
+            <li><a href="/token-margin/tools/saas-margin-calculator.html">SaaS margin calculator</a></li>
+            <li><a href="/token-margin/guides/index.html">All guides</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Guides</h2>
+          <ul>
+            <li><a href="/token-margin/guides/llm-api-pricing-compared-2026.html">OpenAI vs Claude vs Gemini API pricing in 2026</a></li>
+            <li><a href="/token-margin/guides/how-to-calculate-llm-api-cost.html">How to calculate LLM API cost per user</a></li>
+            <li><a href="/token-margin/guides/cut-llm-api-costs.html">Nine ways to cut LLM API costs without hurting quality</a></li>
+            <li><a href="/token-margin/guides/reconcile-llm-invoice.html">Why your LLM invoice is higher than your estimate</a></li>
+            <li><a href="/token-margin/guides/saas-gross-margin-benchmarks.html">SaaS gross margin benchmarks for AI products</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Site</h2>
+          <ul>
+            <li><a href="/token-margin/about.html">About</a></li>
+            <li><a href="/token-margin/methodology.html">Methodology</a></li>
+            <li><a href="/token-margin/contact.html">Contact</a></li>
+            <li><a href="/token-margin/privacy.html">Privacy</a></li>
+            <li><a href="/token-margin/terms.html">Terms</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 TokenMargin. Estimates only — verify rates before you commit.</span>
+        <span>Pricing checked 8 December 2026 · Not affiliated with OpenAI, Anthropic, Google, Polar, Stripe, RapidAPI or Apify.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/token-margin/assets/js/pricing-data.js"></script>
+  <script src="/token-margin/assets/js/calc-core.js"></script>
+  <script src="/token-margin/assets/js/ui.js"></script>
+  <script src="/token-margin/assets/js/plan-tool.js"></script>
+</body>
+</html>
